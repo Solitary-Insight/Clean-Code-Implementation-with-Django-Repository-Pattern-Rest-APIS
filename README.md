@@ -1,0 +1,235 @@
+<!-- INFO : ABOUT  -->
+# Django Todo API
+
+A RESTful Todo API built with Django and MySQL.
+
+## Objectives
+
+* Learn Django backend development
+* Practice Clean Architecture
+* Build REST APIs with JWT Authentication
+* Perform CRUD operations using Django REST Framework
+
+
+<!-- INFO SETUP GUIDE :  -->
+
+  
+    After Clonning the Git Repository
+<!-- ENVIRONMENT SETTING   -->
+# 1 - Create a virtual envioronemnt for python to keep all required dependencies on one place 
+    python -m venv .django-env
+# 2 - Activate this virtual requirement
+    On linux : Run Command 'source .django-env/bin/activate'
+    On Windows : Run Command '.django-env\Scripts\activate '
+
+<!-- INSTALL DEPENDENCIES   -->
+# 3 - Install all required python libraries for the project
+    execute command 'pip install -r requirement.txt'
+
+
+<!-- SETTING UP MYSQL DATABASE   -->
+
+# 4 - Make sure you have mysql running in your Machine. This project is based on mysql-mariadb.
+
+# 5 - Create Database and user for the project and grant all permission to that user 
+    open terminal or query section  and run following queries
+
+    i  - CREATE DATABASE <DATABASE_NAME>
+    ii - CREATE USER '<DB_USERNAME>'@'localhost IDENTIFIED BY '<DB_PASSWORD>' 
+    iii- GRANT ALL PRIVILEGES ON <DB_USERNAME>.*   to  '<DB_USERNAME>'@'localhost'
+    iv - FLUSH PRIVILEGES;
+
+# 6 - In Project in config/setting.py add following lines 
+    DATABASES = {
+            'default': {
+            'ENGINE': 'django.db.backends.mysql',
+            'NAME': '<DATABASE_NAME>',
+            'USER': 'DB_USERNAME',
+            'PASSWORD': 'DB_PASSWORD',
+            'HOST': 'localhost',
+            'PORT': '3306',  // make sure your mysql service/deamon runs on this port 
+        }
+    }
+
+
+# 7 - Apply Migrations :
+    it will synchronize your database with required tables and schemas .
+    it should look like this :
+        Applying accounts.0001_initial... OK
+        Applying contenttypes.0001_initial... OK
+        Applying auth.0001_initial... OK
+        Applying admin.0001_initial... OK
+       
+
+# 8 - Check Project
+    On terminal run command :
+    'python manage.py  check'
+    it should give message : System check identified no issues (0 silenced).
+    if it doesn't There must be something wrong while execution of earlier steps
+
+
+
+
+# 9 - Run Project
+    On terminal run command :
+    'python manage.py  runserver <PORT_NO:OPTIONAL DEFAULT=8000>' GIVE PORT NUMBER OR JUST Run : python manage.py  runserver
+    check on  'http://localhost:8000/admin/login/?next=/admin/'
+    it should given login page for admin like 
+    ![Login Page for Admin](resources/image.png)
+
+# API Testing Guide (Postman)
+
+## 1. Sign Up
+
+**POST** `http://localhost:8000/account/signup`
+
+### Request Body
+
+```json
+{
+  "email": "john@example.com",
+  "password": "123456",
+  "username": "Solitary"
+}
+```
+
+### Response
+
+```json
+{
+  "id": 1,
+  "user_name": "Solitary",
+  "email": "john@example.com",
+  "created_at": "2026-07-06T08:46:39.796521Z"
+}
+```
+
+---
+
+## 2. Login
+
+**POST** `http://localhost:8000/account/login`
+
+### Request Body
+
+```json
+{
+  "email": "john@example.com",
+  "password": "123456"
+}
+```
+
+### Response
+
+```json
+{
+  "user": {
+    "id": 1,
+    "user_name": "Solitary",
+    "email": "john@example.com",
+    "created_at": "2026-07-06T08:46:39.796521Z",
+    "token": "<AUTH_TOKEN>"
+  }
+}
+```
+
+Save the returned `token`.
+
+---
+
+## Authorization
+
+For all `/todos` endpoints, add the following header:
+
+```
+Authorization: <AUTH_TOKEN>
+```
+
+---
+
+# Todo Endpoints
+
+## Get All Todos
+
+**GET** `http://localhost:8000/todos`
+
+### Response
+
+```json
+[
+  {
+    "id": 1,
+    "title": "Example Title",
+    "description": "Example Description",
+    "user": 1,
+    "created_at": "2026-07-06T08:52:52.795201Z",
+    "updated_at": "2026-07-06T08:52:52.795310Z"
+  },
+  {
+    "id": 2,
+    "title": "Example Title Edit",
+    "description": "Example Description 2",
+    "user": 1,
+    "created_at": "2026-07-06T08:52:59.924605Z",
+    "updated_at": "2026-07-06T08:55:29.831410Z"
+  }
+]
+## Get Todo by ID
+**GET** `http://localhost:8000/todos/<id>`
+Example:
+GET /todos/1
+### Response
+{
+  "id": 1,
+  "title": "Example Title",
+  "description": "Example Description",
+  "user": 1,
+  "created_at": "2026-07-06T08:52:52.795201Z",
+  "updated_at": "2026-07-06T08:52:52.795310Z"
+}
+## Create Todo
+**POST** `http://localhost:8000/todos`
+### Request Body
+{
+  "title": "Example Title 2",
+  "description": "Example Description 2"
+}
+### Response
+{
+  "id": 2,
+  "title": "Example Title 2",
+  "description": "Example Description 2",
+  "user": 1,
+  "created_at": "2026-07-06T08:52:59.924605Z",
+  "updated_at": "2026-07-06T08:52:59.924665Z"
+}
+
+## Update Todo
+**PUT** `http://localhost:8000/todos/<id>`
+Example:
+
+PUT /todos/2
+### Request Body
+{
+  "title": "Example Title Edit",
+  "description": "Example Description 2"
+}
+### Response
+{
+  "id": 2,
+  "title": "Example Title Edit",
+  "description": "Example Description 2",
+  "user": 1,
+  "created_at": "2026-07-06T08:52:59.924605Z",
+  "updated_at": "2026-07-06T08:55:29.831410Z"
+}
+
+## Delete Todo
+
+**DELETE** `http://localhost:8000/todos/<id>`
+Example:
+DELETE /todos/1
+### Response
+{
+  "message": "Todo deleted successfully"
+}
