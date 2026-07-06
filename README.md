@@ -14,17 +14,19 @@ A RESTful Todo API built with Django and MySQL.
 <!-- INFO SETUP GUIDE :  -->
 
   
-    After Clonning the Git Repository
+    ## After Clonning the Git Repository
 <!-- ENVIRONMENT SETTING   -->
 # 1 - Create a virtual envioronemnt for python to keep all required dependencies on one place 
     python -m venv .django-env
 # 2 - Activate this virtual requirement
-    On linux : Run Command 'source .django-env/bin/activate'
-    On Windows : Run Command '.django-env\Scripts\activate '
+    On linux : 
+    source .django-env/bin/activate
+    On Windows 
+    .django-env\Scripts\activate 
 
 <!-- INSTALL DEPENDENCIES   -->
 # 3 - Install all required python libraries for the project
-    execute command 'pip install -r requirement.txt'
+    pip install -r requirement.txt
 
 
 <!-- SETTING UP MYSQL DATABASE   -->
@@ -34,10 +36,10 @@ A RESTful Todo API built with Django and MySQL.
 # 5 - Create Database and user for the project and grant all permission to that user 
     open terminal or query section  and run following queries
 
-    i  - CREATE DATABASE <DATABASE_NAME>
-    ii - CREATE USER '<DB_USERNAME>'@'localhost IDENTIFIED BY '<DB_PASSWORD>' 
-    iii- GRANT ALL PRIVILEGES ON <DB_USERNAME>.*   to  '<DB_USERNAME>'@'localhost'
-    iv - FLUSH PRIVILEGES;
+    CREATE DATABASE <DATABASE_NAME>
+    CREATE USER '<DB_USERNAME>'@'localhost IDENTIFIED BY '<DB_PASSWORD>' 
+    GRANT ALL PRIVILEGES ON <DB_USERNAME>.*   to  '<DB_USERNAME>'@'localhost'
+    FLUSH PRIVILEGES;
 
 # 6 - In Project in config/setting.py add following lines 
     DATABASES = {
@@ -53,6 +55,7 @@ A RESTful Todo API built with Django and MySQL.
 
 
 # 7 - Apply Migrations :
+    python manage.py migrate
     it will synchronize your database with required tables and schemas .
     it should look like this :
         Applying accounts.0001_initial... OK
@@ -63,7 +66,7 @@ A RESTful Todo API built with Django and MySQL.
 
 # 8 - Check Project
     On terminal run command :
-    'python manage.py  check'
+    python manage.py  check
     it should give message : System check identified no issues (0 silenced).
     if it doesn't There must be something wrong while execution of earlier steps
 
@@ -72,7 +75,9 @@ A RESTful Todo API built with Django and MySQL.
 
 # 9 - Run Project
     On terminal run command :
-    'python manage.py  runserver <PORT_NO:OPTIONAL DEFAULT=8000>' GIVE PORT NUMBER OR JUST Run : python manage.py  runserver
+    python manage.py  runserver <PORT_NO:OPTIONAL DEFAULT=8000>' 
+    GIVE PORT NUMBER OR JUST Run :
+    python manage.py  runserver
     check on  'http://localhost:8000/admin/login/?next=/admin/'
     it should given login page for admin like 
     ![Login Page for Admin](resources/image.png)
