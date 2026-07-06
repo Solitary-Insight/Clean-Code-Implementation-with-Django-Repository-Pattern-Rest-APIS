@@ -179,11 +179,16 @@ Authorization: <AUTH_TOKEN>
     "updated_at": "2026-07-06T08:55:29.831410Z"
   }
 ]
+```
+
+---
+
 ## Get Todo by ID
 **GET** `http://localhost:8000/todos/<id>`
 Example:
 GET /todos/1
 ### Response
+```json
 {
   "id": 1,
   "title": "Example Title",
@@ -192,6 +197,9 @@ GET /todos/1
   "created_at": "2026-07-06T08:52:52.795201Z",
   "updated_at": "2026-07-06T08:52:52.795310Z"
 }
+```
+
+---
 ## Create Todo
 **POST** `http://localhost:8000/todos`
 ### Request Body
@@ -199,7 +207,11 @@ GET /todos/1
   "title": "Example Title 2",
   "description": "Example Description 2"
 }
+```
+
+---
 ### Response
+```json
 {
   "id": 2,
   "title": "Example Title 2",
@@ -208,6 +220,9 @@ GET /todos/1
   "created_at": "2026-07-06T08:52:59.924605Z",
   "updated_at": "2026-07-06T08:52:59.924665Z"
 }
+```
+
+---
 
 ## Update Todo
 **PUT** `http://localhost:8000/todos/<id>`
@@ -215,11 +230,16 @@ Example:
 
 PUT /todos/2
 ### Request Body
+```json
 {
   "title": "Example Title Edit",
   "description": "Example Description 2"
 }
+```
+
+---
 ### Response
+```json
 {
   "id": 2,
   "title": "Example Title Edit",
@@ -228,13 +248,20 @@ PUT /todos/2
   "created_at": "2026-07-06T08:52:59.924605Z",
   "updated_at": "2026-07-06T08:55:29.831410Z"
 }
+```
 
+---
 ## Delete Todo
 
 **DELETE** `http://localhost:8000/todos/<id>`
 Example:
 DELETE /todos/1
 ### Response
+```json
 {
   "message": "Todo deleted successfully"
 }
+
+```
+
+---
