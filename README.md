@@ -79,7 +79,32 @@ A RESTful Todo API built with Django and MySQL.
         Applying admin.0001_initial... OK
        
 
-# 9 - Check Project
+# 9 - ## Fixtures (Optional)
+
+    Fixtures are used to load predefined data into the database. They are useful for development, testing, or providing default     application data.
+    ### Load Fixtures
+   
+    ### Folder Structure
+
+      ```
+      accounts/
+      └── fixtures/
+          └── users.json      
+
+      todos/
+      └── fixtures/
+          └── todos.json
+      ```
+    Load a fixture into the database:
+    ```bash
+    python manage.py loaddata accounts/fixtures/users.json
+    ```
+    ```bash
+    python manage.py loaddata todos/fixtures/todos.json
+    ```
+
+
+# 10 - Check Project
     On terminal run command :
     python manage.py  check
     it should give message : System check identified no issues (0 silenced).
@@ -88,7 +113,7 @@ A RESTful Todo API built with Django and MySQL.
 
 
 
-# 10 - Run Project
+# 11 - Run Project
     On terminal run command :
     python manage.py  runserver <PORT_NO:OPTIONAL DEFAULT=8000>' 
     GIVE PORT NUMBER OR JUST Run :
@@ -97,7 +122,7 @@ A RESTful Todo API built with Django and MySQL.
     it should given login page for admin like 
     ![Login Page for Admin](resources/image.png)
 
-# 11 API Testing Guide (Postman)
+# 12 API Testing Guide (Postman)
 
 ## 1. Sign Up
 

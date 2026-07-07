@@ -5,7 +5,7 @@ from rest_framework import status
 from .serializer import TodoSerializer
 from .validators import TodoCreateValidator
 from todos.models import Todo as TodoModel
-from .exceptions import DbOperationException,TodosNotFoundException,BadRequestException,TodoNotFoundException
+from .exceptions import DbOperationException,BadRequestException,TodoNotFoundException
 
 from .middleware.jwt_auth import JwtAuthentication
 from todos.TodosRepository import TodoRepository
