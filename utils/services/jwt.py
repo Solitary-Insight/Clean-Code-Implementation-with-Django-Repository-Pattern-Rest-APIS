@@ -9,7 +9,17 @@ from rest_framework import status
 class JwtService:
     def __init__(self):
         self.ALGORITHM = "HS256"
-        
+    
+    
+    
+    _instance=None
+    
+    @classmethod
+    def getInstance(cls):
+        if cls._instance is None:
+            cls._instance = cls()
+        return cls._instance
+
     
 
     def generate_token(self,payload: dict, expire_minutes: int = 120) -> str:

@@ -1,11 +1,8 @@
-from rest_framework.decorators import api_view
 from rest_framework.response import Response
 from rest_framework.views import APIView
 from rest_framework import status
 from .serializer import UserSerializer
-
-from utils.AppExceptions import AppExceptions
-from .UserRepository import UserRepository
+from utils.services.jwt import JwtService
 from .service import AuthService
 from .validators import UserCreateValidator,UserLoginValidator
 from  .exceptions import UserNotFoundException ,InvalidCredentialsException,DbOperationException,UsernameExistException,EmailExistException
@@ -24,7 +21,8 @@ class LoginView(APIView):
         
         
         try:
-            user, token = AuthService().loginUser(email, password)
+            jwt_service=JwtService.getInstance()
+            user, token = AuthService(validationService=jwt_service).loginUser(email, password)
             serialized_user=UserSerializer(user).data
             serialized_user["token"]=token
             return Response({"user":serialized_user})
@@ -33,7 +31,9 @@ class LoginView(APIView):
             return Response({"message":"User not found for this email"},status=status.HTTP_404_NOT_FOUND)
         except InvalidCredentialsException :
             return Response({"message":"Credentials are not valid."},status=status.HTTP_401_UNAUTHORIZED)
-
+        except  DbOperationException as excp:
+            print("[UN-EXPECTED-ERR]",str(excp))
+            return Response({"message":"Something went wrong while creating account."},status=status.HTTP_500_INTERNAL_SERVER_ERROR)
 
 class SignUpView(APIView):
      
@@ -47,7 +47,7 @@ class SignUpView(APIView):
         email=data.get('email')
         password=data.get('password')
         try:
-            user=AuthService().signupUser(email=email,password=password,username=username)
+            user=AuthService.getInstance().signupUser(email=email,password=password,username=username)
             serialized_user= UserSerializer(user).data
             return Response({"user":serialized_user})
             

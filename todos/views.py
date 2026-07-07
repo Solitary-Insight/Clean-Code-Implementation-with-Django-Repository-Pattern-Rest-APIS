@@ -6,7 +6,6 @@ from .serializer import TodoSerializer
 from .validators import TodoCreateValidator
 from todos.models import Todo as TodoModel
 
-from utils.AppExceptions import AppExceptions
 from .middleware.jwt_auth import JwtAuthentication
 from todos.TodosRepository import TodoRepository
 
@@ -25,7 +24,7 @@ class TodoView(APIView):
         title=data.get("title")
         description=data.get("description")
         try:
-            todo=TodoRepository.saveTodo(title=title,description=description,user=request.user)
+            todo=TodoRepository.create(title=title,description=description,user=request.user)
             serialized_todo=TodoSerializer(todo).data
             print(serialized_todo)
             return Response(serialized_todo)
@@ -39,7 +38,7 @@ class TodoView(APIView):
         try:            
             # HANDLE CASE ALL TODOS OR SPECIFIC TODO 
             todos = (TodoRepository.getTodos(user=request.user) if id is None
-                     else TodoRepository.getTodosById(user=request.user, todo_id=id)
+                     else TodoRepository.getTodoById(user=request.user, todo_id=id)
                     )
             serializer=TodoSerializer(todos,many=(id==None))
             return Response(serializer.data)
@@ -59,7 +58,7 @@ class TodoView(APIView):
         if title is None and description is None: return Response({"message":"Missing title or description to change"},status.HTTP_400_BAD_REQUEST)
 
         try:
-            todo=TodoRepository.updateTodo(title=title,description=description,user=request.user,todo_id=id)
+            todo=TodoRepository.update(title=title,description=description,user=request.user,todo_id=id)
             serialized_data=TodoSerializer(todo).data
             return Response(serialized_data)
         except TodoModel.DoesNotExist:
@@ -73,7 +72,7 @@ class TodoView(APIView):
         if id is None:
             return Response({"message":"Please provide the ID of the todo to delete"},status.HTTP_400_BAD_REQUEST)
         try:            
-            todo=TodoRepository.deleteTodo(request.user,id)
+            todo=TodoRepository.delete(request.user,id)
             return Response({"message":"Your Todo has been deleted"})
         except TodoModel.DoesNotExist:
             return Response({"message":"No such todo exists for you."},status.HTTP_404_NOT_FOUND)

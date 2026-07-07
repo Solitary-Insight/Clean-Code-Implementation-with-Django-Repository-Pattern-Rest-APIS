@@ -11,7 +11,7 @@ class JwtAuthentication(BaseAuthentication):
         token=request.headers.get("Authorization")
         
         try:          
-            payload=JwtService().verify_token(token)
+            payload=JwtService.getInstance().verify_token(token)
             user_id=payload["id"]
             if not user_id:
                 raise AuthenticationFailed("Invalid Token!")

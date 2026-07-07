@@ -6,31 +6,49 @@ from  .exceptions import UserNotFoundException ,InvalidCredentialsException,DbOp
 from utils.services.jwt import JwtService
 from django.db import IntegrityError
 
+default_validation_service=JwtService.getInstance()
+default_repo=UserRepository()
+
 class AuthService:
-    def __init__(self):
-        self.jwtService=JwtService()
+    def __init__(self,validationService=default_validation_service,repo=default_repo):
+        self.validationService=validationService
+        self.repo=repo
+
+    _instance=None
+    
+    @classmethod
+    def getInstance(cls):
+        if cls._instance is None:
+            cls._instance = cls()
+        return cls._instance
+    
     
     def createUserJwtToken(self ,userObj,expire_minutes=10):
-        return self.jwtService.generate_token(userObj,expire_minutes=expire_minutes)
-        
+        return self.validationService.generate_token(userObj,expire_minutes=expire_minutes)
+    
+    def comparePasswords(self,entered,found):
+        return entered==found
     
     def loginUser(self,email,password):
         try:
-            user= UserRepository.getUserByEmail(email=email)
+            user= self.repo.findByEmail(email=email)
             if user is None:
                 raise UserNotFoundException()
-            if user.password==password:
+            
+            if self.comparePasswords(user.password,password):   # only for demo Use Encrypted password comparsison Even Db shouldnt store real password
                 
-                token = self.createUserJwtToken(userObj={"id":user.id,"email":user.email,"user_name":user.user_name})
+                token = self.createUserJwtToken(userObj={"id":user.id})
                 return user,token
             else:
                 raise InvalidCredentialsException
         except UserModel.DoesNotExist:
             raise UserNotFoundException()
+        except Exception as exp :
+            raise DbOperationException(str(exp))
     
     def signupUser(self,email,password,username):
         try:
-            user= UserRepository.createUser(email=email,password=password,username=username)
+            user= self.repo.create(email=email,password=password,username=username)
             print(user)
             return user
             
