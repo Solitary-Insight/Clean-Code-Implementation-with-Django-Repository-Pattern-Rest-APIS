@@ -7,11 +7,12 @@ from utils.AppExceptions import AppExceptions
 from rest_framework import status
 
 class JwtService:
+    def __init__(self):
+        self.ALGORITHM = "HS256"
+        
+    
 
-    ALGORITHM = "HS256"
-
-    @staticmethod
-    def generate_token(payload: dict, expire_minutes: int = 120) -> str:
+    def generate_token(self,payload: dict, expire_minutes: int = 120) -> str:
      
         now = datetime.now(timezone.utc)
 
@@ -25,11 +26,10 @@ class JwtService:
         return jwt.encode(
             jwt_payload,
             settings.KEY_FOR_JWT,
-            algorithm=JwtService.ALGORITHM,
+            algorithm=self.ALGORITHM,
         )
 
-    @staticmethod
-    def verify_token(token: str) -> dict:
+    def verify_token(self,token: str) -> dict:
     
         if token is None:
             
@@ -40,7 +40,7 @@ class JwtService:
             payload = jwt.decode(
                 token,
                 settings.KEY_FOR_JWT,
-                algorithms=[JwtService.ALGORITHM],
+                algorithms=[self.ALGORITHM],
                 issuer="todo_backend",
             )
 

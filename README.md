@@ -48,7 +48,7 @@ A RESTful Todo API built with Django and MySQL.
             'NAME': '<DATABASE_NAME>',
             'USER': 'DB_USERNAME',
             'PASSWORD': 'DB_PASSWORD',
-            'HOST': 'localhost',
+            'HOST': 'localhost', //  if running db is local
             'PORT': '3306',  // make sure your mysql service/deamon runs on this port 
         }
     }

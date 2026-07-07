@@ -1,4 +1,3 @@
-from rest_framework.response import Response
 from rest_framework.authentication import BaseAuthentication
 from utils.services.jwt import JwtService
 from utils.AppExceptions import AppExceptions
@@ -12,7 +11,7 @@ class JwtAuthentication(BaseAuthentication):
         token=request.headers.get("Authorization")
         
         try:          
-            payload=JwtService.verify_token(token)
+            payload=JwtService().verify_token(token)
             user_id=payload["id"]
             if not user_id:
                 raise AuthenticationFailed("Invalid Token!")
