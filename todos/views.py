@@ -5,6 +5,7 @@ from rest_framework import status
 from .serializer import TodoSerializer
 from .validators import TodoCreateValidator
 from todos.models import Todo as TodoModel
+from .exceptions import DbOperationException,TodosNotFoundException,BadRequestException,TodoNotFoundException
 
 from .middleware.jwt_auth import JwtAuthentication
 from todos.TodosRepository import TodoRepository
@@ -19,7 +20,7 @@ class TodoView(APIView):
        
         validator = TodoCreateValidator(data=request.data)
         if not validator.is_valid():
-            return Response({"errors":validator.errors},status.HTTP_400_BAD_REQUEST)
+            raise BadRequestException(errors=validator.errors)
         data=validator.validated_data 
         title=data.get("title")
         description=data.get("description")
@@ -29,7 +30,7 @@ class TodoView(APIView):
             print(serialized_todo)
             return Response(serialized_todo)
         except Exception as ex:
-            return Response({"message":str(ex)},status.HTTP_500_INTERNAL_SERVER_ERROR)
+            raise DbOperationException(str(ex))
         
         
         
@@ -43,10 +44,10 @@ class TodoView(APIView):
             serializer=TodoSerializer(todos,many=(id==None))
             return Response(serializer.data)
         except TodoModel.DoesNotExist:
-               if id is None: return Response({"message":"No todo found for this user!"},status.HTTP_404_NOT_FOUND)
-               else: return Response({"message":"No todo found for this user and id!"},status.HTTP_404_NOT_FOUND)
+               if id is None: return Response([])
+               else: raise TodoNotFoundException()
         except Exception as ex:
-           return Response({"message":str(ex)},status.HTTP_500_INTERNAL_SERVER_ERROR)
+           raise DbOperationException(message=str(ex))
       
     
     
@@ -62,10 +63,10 @@ class TodoView(APIView):
             serialized_data=TodoSerializer(todo).data
             return Response(serialized_data)
         except TodoModel.DoesNotExist:
-            return Response({"message":"No Such Todo Exists for you. Try with another ID"},status.HTTP_404_NOT_FOUND)
+            raise TodoNotFoundException()
         
         except Exception as exc:
-            return Response({"message":str(exc)},status.HTTP_500_INTERNAL_SERVER_ERROR)
+            raise DbOperationException(message=str(exc))
         
     
     def delete(self, request, id):
@@ -75,6 +76,6 @@ class TodoView(APIView):
             todo=TodoRepository.delete(request.user,id)
             return Response({"message":"Your Todo has been deleted"})
         except TodoModel.DoesNotExist:
-            return Response({"message":"No such todo exists for you."},status.HTTP_404_NOT_FOUND)
+            raise TodoNotFoundException()
         except Exception as exc:
-            return Response({"message":str(exc)},status.HTTP_500_INTERNAL_SERVER_ERROR)
+            raise DbOperationException(message=str(exc))

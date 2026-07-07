@@ -3,7 +3,7 @@ from datetime import datetime, timedelta, timezone
 from django.conf import settings
 
 from jwt import ExpiredSignatureError, InvalidTokenError
-from utils.AppExceptions import AppExceptions
+from utils.AppExceptions import AppException
 from rest_framework import status
 
 class JwtService:
@@ -57,9 +57,9 @@ class JwtService:
             return payload
 
         except ExpiredSignatureError:
-            raise AppExceptions("Token has expired! Login to continue",status.HTTP_403_FORBIDDEN)
+            raise AppException("Token has expired! Login to continue",status.HTTP_403_FORBIDDEN)
 
         except InvalidTokenError:
-            raise AppExceptions("Token invalid! Login to continue",status.HTTP_401_UNAUTHORIZED)
+            raise AppException("Token invalid! Login to continue",status.HTTP_401_UNAUTHORIZED)
         except Exception:
-            raise AppExceptions("TOKEN Decode Error!",status.HTTP_401_UNAUTHORIZED)
+            raise AppException("TOKEN Decode Error!",status.HTTP_401_UNAUTHORIZED)

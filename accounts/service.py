@@ -1,8 +1,13 @@
 from .UserRepository import UserRepository
 from .models import User as UserModel
 
-from  .exceptions import UserNotFoundException ,InvalidCredentialsException,DbOperationException,EmailExistException,UsernameExistException
-
+from .exceptions import (
+    UserNotFoundException,
+    InvalidCredentialsException,
+    DbOperationException,
+    EmailExistException,
+    UsernameExistException,
+)
 from utils.services.jwt import JwtService
 from django.db import IntegrityError
 
@@ -32,19 +37,22 @@ class AuthService:
     def loginUser(self,email,password):
         try:
             user= self.repo.findByEmail(email=email)
-            if user is None:
-                raise UserNotFoundException()
-            
-            if self.comparePasswords(user.password,password):   # only for demo Use Encrypted password comparsison Even Db shouldnt store real password
-                
-                token = self.createUserJwtToken(userObj={"id":user.id})
-                return user,token
-            else:
-                raise InvalidCredentialsException
-        except UserModel.DoesNotExist:
-            raise UserNotFoundException()
         except Exception as exp :
             raise DbOperationException(str(exp))
+        except UserModel.DoesNotExist:
+            raise UserNotFoundException()
+        if user is None:
+                raise UserNotFoundException()
+            
+        if self.comparePasswords(user.password,password):   # only for demo Use Encrypted password comparsison Even Db shouldnt store real password
+                
+            token = self.createUserJwtToken(userObj={"id":user.id})
+            return user,token
+        else:
+            raise InvalidCredentialsException
+        
+        
+        
     
     def signupUser(self,email,password,username):
         try:

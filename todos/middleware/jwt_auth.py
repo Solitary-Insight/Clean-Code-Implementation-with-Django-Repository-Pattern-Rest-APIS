@@ -1,6 +1,6 @@
 from rest_framework.authentication import BaseAuthentication
 from utils.services.jwt import JwtService
-from utils.AppExceptions import AppExceptions
+from utils.AppExceptions import AppException
 from rest_framework.exceptions import AuthenticationFailed
 from accounts.models import User as UserModel
 class JwtAuthentication(BaseAuthentication):
@@ -21,7 +21,7 @@ class JwtAuthentication(BaseAuthentication):
                 
         except UserModel.DoesNotExist:
             raise AuthenticationFailed("User account do not exist")    
-        except AppExceptions as exc:
+        except AppException as exc:
             raise AuthenticationFailed(exc.message)
         
              
