@@ -15,18 +15,22 @@ from pathlib import Path
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
+from pathlib import Path
+from dotenv import load_dotenv
+import os
+
+
+load_dotenv(BASE_DIR / ".env")
 
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/5.2/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = "django-insecure-vkylv)pj%ppxf9wf0$(593v!2#82u(dt$2=i+7c+*+wu-_n2jd"
-
-KEY_FOR_JWT="MY_JWT_KEY"
+SECRET_KEY = os.getenv("SECRET_KEY")
+KEY_FOR_JWT=os.getenv("JWT_TOKEN_SECRET")
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
-
 ALLOWED_HOSTS = []
 
 
@@ -81,11 +85,11 @@ WSGI_APPLICATION = "config.wsgi.application"
 DATABASES = {
  'default': {
         'ENGINE': 'django.db.backends.mysql',
-        'NAME': 'django_handson',
-        'USER': 'django_user',
-        'PASSWORD': 'django_user',
-        'HOST': 'localhost',
-        'PORT': '3306',
+        'NAME': os.getenv("MYSQL_DATABASE"),
+        'USER': os.getenv("MYSQL_USER"),
+        'PASSWORD': os.getenv("MYSQL_PASSWORD"),
+        'HOST': os.getenv("MYSQL_HOST"),
+        'PORT': os.getenv("MYSQL_PORT"),
     }
 }
 

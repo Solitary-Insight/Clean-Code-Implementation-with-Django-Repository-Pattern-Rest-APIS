@@ -40,8 +40,23 @@ A RESTful Todo API built with Django and MySQL.
     CREATE USER '<DB_USERNAME>'@'localhost IDENTIFIED BY '<DB_PASSWORD>' 
     GRANT ALL PRIVILEGES ON <DB_USERNAME>.*   to  '<DB_USERNAME>'@'localhost'
     FLUSH PRIVILEGES;
+# 6  Environment Variables
 
-# 6 - In Project in config/setting.py add following lines 
+      Create a `.env` file in the project root (same directory as  `manage.py`) and add the following configuration:
+
+      ```env
+      DEBUG="False"
+
+      SECRET_KEY="YOUR_DJANGO_SECRET_KEY"
+      JWT_TOKEN_SECRET="YOUR_JWT_SECRET"
+
+      MYSQL_DATABASE="YOUR_DATABASE_NAME"
+      MYSQL_USER="YOUR_DATABASE_USER"
+      MYSQL_PASSWORD="YOUR_DATABASE_PASSWORD"
+      MYSQL_HOST="localhost"
+      MYSQL_PORT="3306"
+      ```
+# 7 - In Project in config/setting.py add following lines 
     DATABASES = {
             'default': {
             'ENGINE': 'django.db.backends.mysql',
@@ -54,7 +69,7 @@ A RESTful Todo API built with Django and MySQL.
     }
 
 
-# 7 - Apply Migrations :
+# 8 - Apply Migrations :
     python manage.py migrate
     it will synchronize your database with required tables and schemas .
     it should look like this :
@@ -64,7 +79,7 @@ A RESTful Todo API built with Django and MySQL.
         Applying admin.0001_initial... OK
        
 
-# 8 - Check Project
+# 9 - Check Project
     On terminal run command :
     python manage.py  check
     it should give message : System check identified no issues (0 silenced).
@@ -73,7 +88,7 @@ A RESTful Todo API built with Django and MySQL.
 
 
 
-# 9 - Run Project
+# 10 - Run Project
     On terminal run command :
     python manage.py  runserver <PORT_NO:OPTIONAL DEFAULT=8000>' 
     GIVE PORT NUMBER OR JUST Run :
@@ -82,7 +97,7 @@ A RESTful Todo API built with Django and MySQL.
     it should given login page for admin like 
     ![Login Page for Admin](resources/image.png)
 
-# API Testing Guide (Postman)
+# 11 API Testing Guide (Postman)
 
 ## 1. Sign Up
 
